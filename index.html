@@ -234,6 +234,8 @@
       font-size: 15.5px;
       padding: 16px 34px;
       border-radius: 14px;
+      border: none;
+      cursor: pointer;
       text-decoration: none;
       letter-spacing: 0.02em;
       box-shadow: 0 12px 30px rgba(245, 158, 11, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45);
@@ -460,16 +462,10 @@
     </p>
 
     <div class="cta-group">
-      <a
-        id="launchAppBtn"
-        href="https://script.google.com/macros/s/AKfycbyqYSOJXxT3LE6gz6_4Wo7wsfm6ZFXiIDWtUUVLUvPekmHhPxA_jhDArBAJM4xD2Fs7/exec"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-launch"
-      >
+      <button type="button" id="launchAppBtn" class="btn-launch" onclick="bukaPortalKoko()">
         <span>MASUK PORTAL KOKURIKULUM</span>
         <span>→</span>
-      </a>
+      </button>
 
       <button type="button" class="btn-secondary" onclick="document.getElementById('infoModal').showModal()">
         <span>🔒 Info Akses &amp; PIN</span>
@@ -517,6 +513,14 @@
   </dialog>
 
   <script>
+    function bukaPortalKoko() {
+      const url = 'https://script.google.com/macros/s/AKfycbyqYSOJXxT3LE6gz6_4Wo7wsfm6ZFXiIDWtUUVLUvPekmHhPxA_jhDArBAJM4xD2Fs7/exec';
+      const win = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!win) {
+        window.location.assign(url);
+      }
+    }
+
     // Animasi Zarah Emas Halus (Gold Dust Particles)
     (function () {
       const canvas = document.getElementById('goldCanvas');
